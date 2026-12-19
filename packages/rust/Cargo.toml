@@ -1,0 +1,18 @@
+[package]
+name = "ordinal-tokens"
+version = "0.1.0" # bumped by release-please (see release-please-config.json)
+edition.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Ordinal design tokens: colour roles, type scale, shape and motion"
+readme = "README.md"
+keywords = ["design-tokens", "theme", "colors"]
+
+# No dependencies on purpose: constants only, usable anywhere (`no_std`).
+
+[features]
+# Opt-in conversions for UI toolkits. Each adds `impl From<Color>` for the toolkit's colour type.
+# Planned, not implemented yet:
+# ratatui = ["dep:ratatui"]
+# egui = ["dep:egui"]
+# bevy = ["dep:bevy_color"]

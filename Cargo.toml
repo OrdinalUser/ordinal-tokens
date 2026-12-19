@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["tools/tokengen", "packages/rust"]
+
+[workspace.package]
+edition = "2024"
+repository = "https://github.com/OrdinalUser/ordinal-tokens"
+license = "MIT OR Apache-2.0"
