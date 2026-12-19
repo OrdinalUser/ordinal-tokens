@@ -1,6 +1,6 @@
 [package]
 name = "ordinal-tokens"
-version = "0.1.0" # bumped by release-please (see release-please-config.json)
+version = "0.2.0" # bumped by release-please (see release-please-config.json)
 edition.workspace = true
 repository.workspace = true
 license.workspace = true

@@ -1,6 +1,6 @@
 [project]
 name = "ordinal-tokens"
-version = "0.1.0"
+version = "0.2.0"
 description = "Ordinal design tokens: colour roles, type scale, shape and motion"
 readme = "README.md"
 requires-python = ">=3.11"
