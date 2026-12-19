@@ -1,0 +1,77 @@
+# Ordinal palette — the hues.
+#
+# Each hue becomes a 12-step scale in every flavor (see flavors/*.toml for the lightness and
+# chroma curves). Steps follow the Radix convention:
+#   1–2  app backgrounds      3–5  component backgrounds   6–8  borders
+#   9    solid fill           10   solid hover             11   low-contrast text   12 high-contrast text
+#
+# Raw steps are PRIVATE: only roles.toml may reference them. Products use roles.
+#
+#   hue    OKLCH hue angle, degrees [0, 360)
+#   chroma OKLCH chroma at the solid step (9); other steps scale it by the flavor's chroma curve.
+#          Out-of-gamut values are reduced until they fit sRGB, so pushing it high is safe.
+#   l9     optional: lightness of step 9 for this hue, overriding the flavor default.
+#          Yellows need it (a yellow is only vivid when light).
+
+[hue.neutral]
+hue = 255        # faint cool tint ("ice"), keeps greys from looking dead
+chroma = 0.012
+l9 = 0.58        # neutral.9 backs `outline`: must hold 3:1 on every surface in both modes
+
+[hue.orange]
+hue = 55         # primary
+chroma = 0.19
+
+[hue.crimson]
+hue = 12         # brand marks only — never actions or status
+chroma = 0.21
+l9 = 0.55        # dark enough for `paper` text
+
+[hue.red]
+hue = 27         # error
+chroma = 0.2
+l9 = 0.66
+
+[hue.gold]
+hue = 92         # warning
+chroma = 0.17
+l9 = 0.86
+
+[hue.green]
+hue = 150        # success
+chroma = 0.17
+
+[hue.ice]
+hue = 225        # info
+chroma = 0.11
+l9 = 0.78
+
+# Extended hues: categorical use (charts, tags, syntax). No role points at them yet.
+[hue.teal]
+hue = 190
+chroma = 0.12
+
+[hue.blue]
+hue = 258
+chroma = 0.16
+l9 = 0.66
+
+[hue.violet]
+hue = 298
+chroma = 0.16
+l9 = 0.66
+
+[hue.rose]
+hue = 350
+chroma = 0.14
+
+# Fixed colours that do not change between flavors. Used for text on solid (step 9) fills.
+[fixed.ink]
+l = 0.18
+chroma = 0.012
+hue = 255
+
+[fixed.paper]
+l = 0.99
+chroma = 0.004
+hue = 255

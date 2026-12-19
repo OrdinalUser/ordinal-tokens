@@ -1,0 +1,29 @@
+# Typography. Fonts must be OFL-licensed.
+#
+# Families follow Material 3's split: `brand` for display/headline, `plain` for everything else.
+# The first entry is the real font; the rest are fallbacks.
+
+[family]
+brand = ["Space Grotesk", "Segoe UI", "system-ui", "sans-serif"]   # candidate
+plain = ["Rubik", "Segoe UI", "system-ui", "sans-serif"]           # candidate
+mono  = ["Fira Code", "Cascadia Code", "Consolas", "monospace"]    # candidate
+
+# Material 3 type scale (defaults — tune later).
+# size and line in px, tracking in px, weight 1–1000.
+# Exported as DTCG `typography` tokens with size in rem and line-height as a multiplier.
+[scale]
+display-large   = { family = "brand", size = 57, line = 64, weight = 400, tracking = -0.25 }
+display-medium  = { family = "brand", size = 45, line = 52, weight = 400, tracking = 0 }
+display-small   = { family = "brand", size = 36, line = 44, weight = 400, tracking = 0 }
+headline-large  = { family = "brand", size = 32, line = 40, weight = 400, tracking = 0 }
+headline-medium = { family = "brand", size = 28, line = 36, weight = 400, tracking = 0 }
+headline-small  = { family = "brand", size = 24, line = 32, weight = 400, tracking = 0 }
+title-large     = { family = "plain", size = 22, line = 28, weight = 400, tracking = 0 }
+title-medium    = { family = "plain", size = 16, line = 24, weight = 500, tracking = 0.15 }
+title-small     = { family = "plain", size = 14, line = 20, weight = 500, tracking = 0.1 }
+body-large      = { family = "plain", size = 16, line = 24, weight = 400, tracking = 0.5 }
+body-medium     = { family = "plain", size = 14, line = 20, weight = 400, tracking = 0.25 }
+body-small      = { family = "plain", size = 12, line = 16, weight = 400, tracking = 0.4 }
+label-large     = { family = "plain", size = 14, line = 20, weight = 500, tracking = 0.1 }
+label-medium    = { family = "plain", size = 12, line = 16, weight = 500, tracking = 0.5 }
+label-small     = { family = "plain", size = 11, line = 16, weight = 500, tracking = 0.5 }

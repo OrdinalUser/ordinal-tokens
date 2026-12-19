@@ -1,0 +1,9 @@
+# Corner radii, Material 3 shape scale. px.
+[corner]
+none        = 0
+extra-small = 4    # chips, small badges
+small       = 8    # buttons, inputs
+medium      = 12   # cards
+large       = 16   # sheets, large cards
+extra-large = 28   # dialogs
+full        = 9999 # pills, avatars

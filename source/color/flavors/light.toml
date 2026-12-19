@@ -1,0 +1,12 @@
+# Light flavor. See dark.toml for field meanings.
+
+name = "light"
+mode = "light"
+default = false
+
+# Step 9 sits at 0.665 so solid fills keep 3:1 against the white-ish surface.
+lightness = [0.993, 0.978, 0.955, 0.93, 0.905, 0.875, 0.83, 0.765, 0.665, 0.625, 0.50, 0.27]
+
+# Low chroma on backgrounds keeps light mode clean; step 9 stays as vivid as in dark.
+chroma = [0.03, 0.08, 0.18, 0.28, 0.36, 0.44, 0.52, 0.68, 1.00, 0.98, 0.82, 0.45]
+

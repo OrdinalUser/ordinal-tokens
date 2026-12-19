@@ -1,0 +1,14 @@
+# Dark flavor. A flavor is a pair of curves applied to every hue in palette.toml.
+# Copy this file to add a flavor (e.g. a deeper OLED dark); the generator picks it up.
+
+name = "dark"
+mode = "dark"     # "dark" | "light" — tells consumers which color-scheme to declare
+default = true    # exactly one flavor is the default
+
+# OKLCH lightness for steps 1..12. If a hue sets `l9`, steps 9 and 10 shift together by
+# (l9 - lightness[9]), so hover keeps its distance from the solid.
+lightness = [0.165, 0.19, 0.225, 0.255, 0.29, 0.33, 0.385, 0.47, 0.73, 0.77, 0.83, 0.95]
+
+# Multiplier on each hue's chroma for steps 1..12.
+chroma = [0.10, 0.15, 0.28, 0.38, 0.44, 0.50, 0.56, 0.70, 1.00, 0.95, 0.75, 0.25]
+
