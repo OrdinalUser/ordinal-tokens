@@ -1,0 +1,49 @@
+# Tools and tasks for ordinal-tokens.
+#   mise install        install the pinned tools
+#   mise tasks          list tasks
+#   mise run <task>     run one (CI runs `mise run check`)
+# Any command beyond a one-off `cargo …` / `uv …` belongs here as a task.
+
+[settings]
+lockfile = true   # exact versions + checksums in mise.lock (`mise lock` to refresh)
+
+[tools]
+rust = { version = "1.100", components = "rustfmt,clippy" }
+uv = "0.14"       # Python packaging and tests; uv fetches Python itself
+
+[tasks.tokens]
+description = "Regenerate every output from source/**/*.toml"
+run = "cargo run -q -p tokengen"
+
+[tasks."tokens:check"]
+description = "Fail if generated outputs are stale or a contrast floor breaks"
+run = "cargo run -q -p tokengen -- --check"
+
+[tasks.fmt]
+description = "Format Rust code"
+run = "cargo fmt --all"
+
+[tasks.lint]
+description = "Check formatting and lints"
+run = [
+    "cargo fmt --all --check",
+    "cargo clippy --workspace --all-targets -- -D warnings",
+]
+
+[tasks.test]
+description = "Run Rust and Python tests (Python on its oldest supported version)"
+run = [
+    "cargo test --workspace",
+    "uv run --project packages/python --python 3.11 python -m unittest discover -s packages/python/tests",
+]
+
+[tasks.build]
+description = "Build the Rust crate and the Python wheel"
+run = [
+    "cargo build --workspace --release",
+    "uv build packages/python --out-dir target/python",
+]
+
+[tasks.check]
+description = "Everything CI checks"
+depends = ["lint", "test", "tokens:check"]

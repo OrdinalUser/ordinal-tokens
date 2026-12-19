@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# Generated files: collapsed in GitHub diffs
+dist/** linguist-generated=true
+packages/rust/src/generated.rs linguist-generated=true
+packages/python/src/ordinal_tokens/_generated.py linguist-generated=true
+mise.lock linguist-generated=true
